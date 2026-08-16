@@ -1,0 +1,17 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "entries"
+    label: "Naplóbejegyzések"
+    folder: "_entries"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Dátum", name: "date", widget: "date", date_format: "YYYY-MM-DD" }
+      - { label: "Hangulat", name: "mood", widget: "string", default: "📝" }
+      - { label: "Tartalom", name: "content", widget: "text", required: true }
